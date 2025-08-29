@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatMan - Avoid the Dogs!</title>
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            height: 100vh;
+            width: 100vw;
+            box-sizing: border-box;
+        }
+        
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+        
+        .game-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+        }
+        
+        canvas {
+            border: 3px solid #333;
+            border-radius: 10px;
+            background: #000;
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+        }
+        
+        .controls {
+            margin-top: 15px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .score {
+            color: #ffd700;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 0;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+        
+        .restart-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        .restart-btn:hover {
+            background: #ff5252;
+        }
+        .bottom-info {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+        .game-title {
+            color: white;
+            margin: 0 0 5px 0;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .score {
+            position: static;
+            transform: none;
+            margin-bottom: 0;
+        }
+        .in-game-controls {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 10px;
+            text-align: right;
+            z-index: 3;
+            pointer-events: none;
+        }
+    body,td,th {
+    font-family: Arial, sans-serif;
+}
+    </style>
+</head>
+<body>
+    <div class="game-container">
+      <div class="bottom-info">
+        <h1 class="game-title">🐱 CatMan - Avoid the Dogs! 🐕</h1>
+        <div class="score">Score: <span id="score">0</span></div>
+      </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="controls in-game-controls">
+            Use arrow keys or WASD to move the cat<br>
+            Collect treats and avoid the dogs!<br>
+            Eat the purple treats and eat a dog!
+        </div>
+    </div>
+    
+    <div class="game-over" id="gameOver">
+        <h2>Game Over!</h2>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <button class="restart-btn" onclick="restartGame()">Play Again</button>
+        <div style="color:#ccc; font-size:13px; margin-top:10px;">hit f5 if on laptop or desktop to play again, if on mobile just press play again</div>
+        <form id="initialsForm" style="margin-top:15px;">
+            <label for="initials" style="color:#fff; font-size:14px;">Enter your initials:</label>
+            <input type="text" id="initials" name="initials" maxlength="3" style="width:40px; text-transform:uppercase; margin-left:8px;" required pattern="[A-Za-z]{3}">
+            <button type="submit" style="margin-left:8px;">Submit</button>
+        </form>
+    </div>
+
+    <div id="highScores" style="position:absolute; top:10px; left:10px; color:#fff; font-size:15px; z-index:10; display:none;"></div>
+    
+    <script src="game.js"></script>
+</body>
+</html> 
